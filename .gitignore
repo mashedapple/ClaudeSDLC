@@ -1,0 +1,13 @@
+# Per-developer Claude Code settings — never commit.
+.claude/settings.local.json
+
+# Local environment / secrets.
+.env
+.env.*
+!.env.example
+
+# OS / editor cruft.
+.DS_Store
+*.swp
+.idea/
+.vscode/

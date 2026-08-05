@@ -1,0 +1,17 @@
+name: validate
+
+# The framework holds itself to its own rule — the contract equals the
+# instances. This runs scripts/check.sh on every push and PR.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Framework self-consistency check
+        run: bash scripts/check.sh

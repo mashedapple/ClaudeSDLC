@@ -1,0 +1,10 @@
+# Code owners for the Agentic SDLC framework.
+# These owners are requested for review on any change. Replace with your teams.
+#
+# Changes to the method itself (phases, gates, handoffs) should get extra scrutiny.
+
+*                       @<framework-maintainers>
+
+/.claude/agents/        @<framework-maintainers>
+/.claude/commands/      @<framework-maintainers>
+/docs/                  @<framework-maintainers>

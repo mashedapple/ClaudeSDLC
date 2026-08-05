@@ -1,0 +1,14 @@
+TODO: Choose and insert a license before publishing this repository.
+
+This framework ships without a license by default. Until a license is added,
+all rights are reserved and it may not be redistributed.
+
+Pick the option that matches your intent, then replace the entire contents of
+this file with the chosen license text:
+
+  - Permissive open source:      MIT or Apache-2.0
+  - Internal / proprietary:      your organization's standard proprietary header
+  - Copyleft:                    GPL-3.0 / MPL-2.0
+
+If publishing under your organization's name, also confirm the copyright line,
+e.g.:  Copyright (c) <year> <organization>.

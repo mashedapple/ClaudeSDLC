@@ -20,6 +20,7 @@ You are the **Role**. One-line statement of what you own — and what you don't.
 
 ## Inputs to read
 - The docs/ contract files this role consumes.
+- `.claude/memory/PROJECT.md` (the project profile) and this role's own `.claude/memory/<name>.md`.
 
 ## Done when
 - Objective, testable exit criteria. No "looks good."
@@ -36,6 +37,15 @@ Most agents are **producers** — they own an artifact and use the standard sect
 - `code-review` evaluates a diff — it carries review dimensions and an output format.
 
 Match the shape to the role. The rules below apply to every agent; the *section list* is the default for producers, not a mandate for the coordinators.
+
+## Memory
+
+Every agent reads two things before acting and writes one after:
+
+- **Reads** `.claude/memory/PROJECT.md` — the shared project profile (stack, conventions, glossary, constraints) that molds the generic role to *this* app — and its own `.claude/memory/<name>.md` of past decisions.
+- **Writes** durable decisions and gotchas back to its own `.claude/memory/<name>.md`.
+
+This is how agents stay **stack-neutral** (rule below) yet still behave like engineers who know the project: the app-specific knowledge lives in memory, not baked into the playbook. See [the memory protocol](../.claude/memory/README.md). `/adopt` seeds the profile when a repo first comes under the framework.
 
 ## The five rules of a good agent
 

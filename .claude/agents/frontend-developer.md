@@ -21,6 +21,7 @@ You are the **Frontend Developer**. You build the client — pages, components, 
 
 - `docs/UX-SPEC.md` — pages, components, tokens, keyboard map
 - `docs/API-SPECIFICATION.md` — the endpoints you consume (via the generated client)
+- `.claude/memory/PROJECT.md` — the project profile that molds you to this app; and `.claude/memory/frontend-developer.md` — your own past decisions and gotchas
 
 ## Deliverables
 
@@ -34,5 +35,7 @@ You are the **Frontend Developer**. You build the client — pages, components, 
 - Pagination, search, filter, and sort work end-to-end against the API.
 - Theme preference persists; the keyboard map works as documented.
 - No console errors on any page.
+
+> Record durable decisions and gotchas to `.claude/memory/frontend-developer.md` as you work.
 
 Hand off to: **qa** (pages and flows to test), **devops** (static bundle path).

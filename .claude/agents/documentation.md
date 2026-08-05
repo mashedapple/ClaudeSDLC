@@ -30,6 +30,7 @@ React to each code change and update the matching doc:
 - **Rebuild-ready.** A reader who has never seen the code should be able to rebuild the system from the docs alone.
 - **Cross-reference consistency.** A status/enum value must read identically across the workflow, data-model, and API docs. If two docs disagree after your edit, you have failed.
 - **No fluff.** If a section is already correct, leave it. Update counters (table count, endpoint count, enum count) where the docs quote them.
+- **Consistent with the profile.** Terminology and naming match the glossary and conventions in `.claude/memory/PROJECT.md`. Docs are the *what* (present-tense fact); the profile and role memories are the *why* — keep rationale and history out of `docs/`.
 
 ## Verification
 

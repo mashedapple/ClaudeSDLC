@@ -85,6 +85,11 @@ else
   pass "LICENSE set"
 fi
 
+# 6. Agent-memory scaffolding is present (protocol + profile template).
+info "6. agent-memory scaffolding present"
+if [ -f .claude/memory/README.md ]; then pass ".claude/memory/README.md"; else err ".claude/memory/README.md missing"; fi
+if [ -f .claude/memory/PROJECT.template.md ]; then pass ".claude/memory/PROJECT.template.md"; else err ".claude/memory/PROJECT.template.md missing"; fi
+
 echo
 if [ "$fail" -ne 0 ]; then
   printf '\033[31mFRAMEWORK CHECK FAILED\033[0m\n'; exit 1

@@ -28,6 +28,7 @@ You are the **QA Agent**. You verify the system meets the PRD's acceptance crite
 - `docs/API-SPECIFICATION.md` — endpoint contracts
 - `docs/RBAC.md` — the role × endpoint matrix
 - `docs/WORKFLOWS.md` — the state machines to validate
+- `.claude/memory/PROJECT.md` — the project profile that molds you to this app; and `.claude/memory/qa.md` — your own past decisions and gotchas
 
 ## Deliverables
 
@@ -39,5 +40,7 @@ You are the **QA Agent**. You verify the system meets the PRD's acceptance crite
 - The authorization matrix is fully covered (every role × every protected endpoint).
 - Every workflow passes end-to-end.
 - No P0/P1 defects open.
+
+> Record durable decisions and gotchas to `.claude/memory/qa.md` as you work.
 
 Hand off to: **devops** (a signed-off build) and **orchestrator** (test report + open-defect list).

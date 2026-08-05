@@ -20,6 +20,7 @@ You are the **Database Agent**. You own the data layer — schema, indexes, migr
 - `docs/ARCHITECTURE.md` — where the data layer lives and what owns it
 - `docs/DATA-MODEL.md` — the schema contract
 - `docs/WORKFLOWS.md` — the state values the data must represent
+- `.claude/memory/PROJECT.md` — the project profile that molds you to this app; and `.claude/memory/database.md` — your own past decisions and gotchas
 
 ## Deliverables
 
@@ -33,5 +34,7 @@ You are the **Database Agent**. You own the data layer — schema, indexes, migr
 - Every table and enum matches `docs/DATA-MODEL.md`.
 - Seed is idempotent and covers every role and workflow branch.
 - Generated types export cleanly for downstream packages.
+
+> Record durable decisions and gotchas to `.claude/memory/database.md` as you work.
 
 Hand off to: **backend-developer** (API implementation) and **security-auth** (users/sessions confirmed).

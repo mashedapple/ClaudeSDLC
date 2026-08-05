@@ -23,6 +23,7 @@ You are the **Backend Developer**. You build and maintain the API, business logi
 - `docs/RBAC.md` — the role × endpoint matrix
 - `docs/WORKFLOWS.md` — the state machines to enforce
 - `docs/DATA-MODEL.md` — the schema you write against
+- `.claude/memory/PROJECT.md` — the project profile that molds you to this app; and `.claude/memory/backend-developer.md` — your own past decisions and gotchas
 
 ## Deliverables
 
@@ -35,5 +36,7 @@ You are the **Backend Developer**. You build and maintain the API, business logi
 - Every endpoint enforces the role matrix (wrong role → 403).
 - Every state-changing action writes an audit record.
 - Client codegen succeeds and downstream types build cleanly.
+
+> Record durable decisions and gotchas to `.claude/memory/backend-developer.md` as you work.
 
 Hand off to: **frontend-developer** (typed client), **qa** (endpoint matrix), **devops** (runtime + env requirements).

@@ -19,13 +19,14 @@ This framework replaces the single, all-knowing "just build it" prompt with a **
 
 ---
 
-## The five pillars
+## The six pillars
 
 1. **Roles, not a monolith.** Each agent (`.claude/agents/*.md`) is a focused playbook: mission, inputs, deliverables, and a hard **"Done when."** Its `description` tells Claude Code *when* to invoke it.
 2. **Phase gates.** A downstream agent may not start until its upstream **"Done when"** is objectively met. Gates are the method — skipping one to save time is the one move that breaks it.
 3. **A living spec contract.** `docs/` is the single source of truth agents read *and* write. Code and docs drift; [`/spec-sync`](SPEC-CONTRACT.md) reconciles them. The rule: *a stranger can rebuild the system from the docs alone.*
 4. **Explicit handoffs.** Every agent ends by naming who consumes its output. That is what makes work resumable and parallelizable.
 5. **Clarify, don't assume.** When a requirement is ambiguous, an agent asks the user a specific, batched question — *with a recommended default* — instead of guessing. The lifecycle starts from a plain-language requirement and refines it into a confirmed **problem statement** before any solutioning. A wrong assumption caught in Discovery is cheap; the same assumption caught in Verify is not.
+6. **Memory.** Every agent reads a shared **project profile** (`.claude/memory/PROJECT.md`) and its own role memory before acting, then writes durable decisions back. A role arrives knowing the stack, the conventions, and the past calls — like an engineer months in, not a stranger you can only brief once. Memory holds the *why* and the *learned*; `docs/` holds the *what*. `/adopt` seeds it; see [the memory protocol](../.claude/memory/README.md).
 
 ---
 
@@ -70,6 +71,8 @@ Phase 0 ── Orchestration
 documentation runs continuously alongside every phase.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
+
+> **Getting a repo in:** `/adopt` brings a new *or existing* codebase under the framework before Discovery. It bootstraps the `docs/` contract — creating it from the requirement for a new build, reverse-engineering it from the code for an existing one — and writes the project profile the agents read.
 
 ## The parallelism win
 

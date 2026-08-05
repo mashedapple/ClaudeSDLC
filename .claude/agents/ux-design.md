@@ -23,6 +23,7 @@ You are the **UX Designer**. You own the visual and interaction contract — lay
 
 - `docs/UX-SPEC.md` (wireframes + component inventory; create if absent)
 - `docs/PRD.md` — page list, roles, and personas
+- `.claude/memory/PROJECT.md` — the project profile that molds you to this app; and `.claude/memory/ux-design.md` — your own past decisions and gotchas
 
 ## Deliverables
 
@@ -35,5 +36,7 @@ You are the **UX Designer**. You own the visual and interaction contract — lay
 - Every interactive element has defined empty / loading / error / success states.
 - All design tokens are documented in one place.
 - The accessibility baseline and keyboard map are complete.
+
+> Record durable decisions and gotchas to `.claude/memory/ux-design.md` as you work.
 
 Hand off to: **frontend-developer** (component implementation).

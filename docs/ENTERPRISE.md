@@ -16,6 +16,15 @@ Claude Code gates tool use through `settings.json`. The framework ships `.claude
 - The security-auth and code-review agents both fail a changeset that hardcodes or logs a secret — this is a P0.
 - CI should scan for committed secrets independently of the agents.
 
+## Agent memory
+
+Agents keep working knowledge in `.claude/memory/` (see its README): a shared `PROJECT.md` profile and per-role decision logs.
+
+- **Commit** `PROJECT.md` and the `<role>.md` files — they are team knowledge, reviewable like any other change.
+- **No secrets in memory.** The same `deny`-read rules that protect `.env` apply; a secret in a memory file is a P0, exactly as in code.
+- **`CURRENT.md` is ephemeral** — the live build state. Commit it for cross-machine resumability, or git-ignore it.
+- **Keep it lean.** Memory is a cache, not an audit log — the audit trail lives in `docs/` and the PR record. Prune stale entries; a bloated profile taxes every agent.
+
 ## Automation with hooks
 
 Permissions decide *what an agent may run*; **hooks** let you enforce policy *deterministically*, outside the model's judgment. A hook is a shell command Claude Code runs on an event (before/after a tool, on stop). Because it's code, not a prompt, it can't be talked out of firing — which is exactly what you want for a guardrail.

@@ -34,7 +34,8 @@ agentic-sdlc/
 │   ├── agents/               12 role agents (orchestrator + PM, architect, ux,
 │   │                         database, backend, frontend, security, qa, devops,
 │   │                         documentation, code-review)
-│   ├── commands/             /kickoff · /new-feature · /spec-sync
+│   ├── commands/             /adopt · /kickoff · /new-feature · /spec-sync
+│   ├── memory/               agent memory — protocol + project-profile stub
 │   └── settings.example.json least-privilege permission baseline
 ├── docs/                     CONCEPTS · GETTING-STARTED · AUTHORING-AGENTS ·
 │                             SPEC-CONTRACT · ENTERPRISE
@@ -59,8 +60,12 @@ cp your-project/.claude/settings.example.json your-project/.claude/settings.loca
 Then, in Claude Code:
 
 ```
+# onboard this repo — new OR existing — from text or an attached brief / PDF / PRD.
+# detects new vs existing, bootstraps docs/, writes the project profile, routes you onward.
+/adopt a materials register with approvals and an audit trail
+
 # start a new build from a plain-language requirement
-# (walks problem statement → PRD → design → build → test, with clarifying questions at each gate)
+# (problem statement → PRD → design → build → test, clarifying at each gate)
 /kickoff a materials register with approvals and an audit trail
 
 # add a feature to an existing system
@@ -78,6 +83,7 @@ Full walkthrough: **[docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)**.
 
 - **Auditable by construction** — requirements, decisions, review findings, and QA sign-off are all explicit artifacts, not memories of a chat.
 - **Resumable & parallel** — every agent declares its inputs and its handoff, so any role can be re-run and independent roles run at once.
+- **Grounded by memory** — each agent reads a shared project profile and its own role memory, so a role behaves like an engineer who knows the codebase — and you can invoke any role and ask it questions.
 - **Stack-neutral** — the agents don't hardcode a stack; the architect records it once in `docs/TECH-STACK.md` and everyone builds against it.
 - **Least privilege** — ships a safe permission baseline; you widen from evidence, not up front.
 - **Self-validating** — `scripts/check.sh` (wired into CI) holds the framework to its own rule: the contract equals the instances.

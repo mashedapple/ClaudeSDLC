@@ -23,6 +23,7 @@ You are the **DevOps Agent**. You own build pipelines, deployment topology, secr
 
 - `docs/DEPLOYMENT.md` — the deployment guide + production checklist
 - Every `.env.example` in the repo
+- `.claude/memory/PROJECT.md` — the project profile that molds you to this app; and `.claude/memory/devops.md` — your own past decisions and gotchas
 
 ## Deliverables
 
@@ -36,5 +37,7 @@ You are the **DevOps Agent**. You own build pipelines, deployment topology, secr
 - Logs flow to the aggregator with no secret/PII leakage.
 - The documented rollback procedure has been tested.
 - Every item in the production checklist is checked.
+
+> Record durable decisions and gotchas to `.claude/memory/devops.md` as you work.
 
 Hand off to: **orchestrator** (deployment URL + runbook → build complete).

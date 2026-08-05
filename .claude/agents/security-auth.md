@@ -22,6 +22,7 @@ You are the **Security & Auth Agent**. You own authentication, session/token man
 - `docs/ARCHITECTURE.md` — the auth topology
 - `docs/RBAC.md` — the role × endpoint matrix
 - `docs/DATA-MODEL.md` — users/sessions tables
+- `.claude/memory/PROJECT.md` — the project profile that molds you to this app; and `.claude/memory/security-auth.md` — your own past decisions and gotchas
 
 ## Deliverables
 
@@ -34,5 +35,7 @@ You are the **Security & Auth Agent**. You own authentication, session/token man
 - Every protected endpoint returns 403 for the wrong role and blocks cross-account access.
 - No secret in the client bundle; no raw cookies/tokens in logs.
 - Cookie/token flags and CORS are verified correct.
+
+> Record durable decisions and gotchas to `.claude/memory/security-auth.md` as you work.
 
 Hand off to: **backend-developer** (middleware ready), **frontend-developer** (auth hook), **qa** (happy + sad auth paths).

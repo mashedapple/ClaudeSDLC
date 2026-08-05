@@ -4,6 +4,8 @@
 
 > **A stranger who has never seen the code can rebuild the system from `docs/` alone.**
 
+The contract is the *what*. The *why* — rationale, decisions, gotchas — lives in the agents' memory (`.claude/memory/`), never in `docs/`. Keeping the two separate is what lets the contract stay present-tense and rebuildable.
+
 ## The documents
 
 Templates for each live in [`templates/spec/`](../templates/spec/). Use the ones your project needs.
@@ -30,6 +32,15 @@ Templates for each live in [`templates/spec/`](../templates/spec/). Use the ones
 ## Machine specs are evidence, not prose
 
 If you keep a machine-readable API spec (OpenAPI, GraphQL SDL, proto), it is **generated/authored as code and treated as evidence** during reconciliation — not a doc you hand-edit to match a wish. `API-SPECIFICATION.md` is the human-readable contract; the machine spec is what the code and codegen actually agree on. They must match.
+
+## Bootstrapping it: `/adopt`
+
+A repo enters the framework through [`/adopt`](../.claude/commands/adopt.md), which populates this contract the first time:
+
+- **New build** — it creates the docs from your requirement (text or an attachment).
+- **Existing codebase** — it *reverse-engineers* the docs from the code: stack from the manifests, entities from the schema, endpoints from the handlers, and so on — so an inherited project gets a truthful contract before you change anything.
+
+From then on, `/spec-sync` keeps it honest.
 
 ## Keeping it in sync: `/spec-sync`
 

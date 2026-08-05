@@ -44,6 +44,7 @@ Ignore generated and vendored paths (build output, `node_modules/`, generated cl
 - No version-stamp comments (`// v3 added …`) — git history is the log.
 - No gratuitous `any` / unchecked casts; flag the unavoidable ones.
 - No duplicated logic that should be shared; migrations idempotent.
+- Matches the house conventions in `.claude/memory/PROJECT.md` (naming, test layout, lint); flag drift from them.
 
 ### 5. UI/UX consistency
 - New components follow the existing design-system patterns.

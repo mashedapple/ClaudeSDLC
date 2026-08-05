@@ -9,7 +9,8 @@ This repository **is** the Agentic SDLC framework. It ships **configuration and 
 | Path | What it is |
 | --- | --- |
 | `.claude/agents/` | The 12 role agents. The product. |
-| `.claude/commands/` | `/spec-sync`, `/new-feature`. |
+| `.claude/commands/` | `/adopt`, `/kickoff`, `/new-feature`, `/spec-sync`. |
+| `.claude/memory/` | Agent memory — the protocol (README) + the project-profile stub `/adopt` fills in. |
 | `.claude/settings.example.json` | Least-privilege permission baseline (copied to `settings.local.json`). |
 | `docs/` | The five guide docs (CONCEPTS, GETTING-STARTED, AUTHORING-AGENTS, SPEC-CONTRACT, ENTERPRISE). |
 | `templates/` | The agent skeleton + the spec-contract template set adopters copy into *their* `docs/`. |
